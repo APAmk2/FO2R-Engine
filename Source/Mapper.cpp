@@ -2657,7 +2657,7 @@ void FOMapper::MainLoop()
         SprMngr.EndWorldRendering();
     }
 
-    Rect world_viewport = SprMngr.GetWorldViewport();
+	Rect world_viewport = SprMngr.GetWorldViewport();
     if( GameOpt.MouseX >= world_viewport.L && GameOpt.MouseX <= world_viewport.R &&
         GameOpt.MouseY >= world_viewport.T && GameOpt.MouseY <= world_viewport.B )
         CurDraw();
