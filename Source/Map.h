@@ -147,6 +147,8 @@ public:
     bool IsMovePassed( ushort hx, ushort hy, uchar dir, uint multihex );
     bool IsHexItem( ushort hx, ushort hy ) { return FLAG( hexFlags[ hy * GetMaxHexX() + hx ], FH_ITEM ); }
 
+    bool IsHexWall( ushort hx, ushort hy ) { return FLAG( Proto->HexFlags[hy * GetMaxHexX() + hx], FH_WALL ); }
+
     bool IsHexTrigger( ushort hx, ushort hy ) { return FLAG( Proto->HexFlags[ hy * GetMaxHexX() + hx ], FH_TRIGGER ); }
     bool IsHexTrap( ushort hx, ushort hy )    { return FLAG( hexFlags[ hy * GetMaxHexX() + hx ], FH_WALK_ITEM ); }
 

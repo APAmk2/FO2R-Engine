@@ -41,19 +41,20 @@ typedef vector< GlobalMapGroup* > GMapGroupVec;
 struct TraceData
 {
     // Input
-    Map*        TraceMap;
+    Map* TraceMap;
     ushort      BeginHx, BeginHy;
     ushort      EndHx, EndHy;
     uint        Dist;
     float       Angle;
-    Critter*    FindCr;
+    Critter* FindCr;
     int         FindType;
     bool        IsCheckTeam;
     uint        BaseCrTeamId;
     bool        LastPassedSkipCritters;
-    bool        ( * HexCallback )( Map*, Critter*, ushort, ushort, ushort, ushort, uchar );
+    bool        ( *HexCallback )( Map*, Critter*, ushort, ushort, ushort, ushort, uchar );
+    bool        CallbackBreakIsTrue;
     // Output
-    CrVec*      Critters;
+    CrVec* Critters;
     UShortPair* PreBlock;
     UShortPair* Block;
     UShortPair* LastPassed;
@@ -61,6 +62,13 @@ struct TraceData
     bool        IsCritterFound;
     bool        IsHaveLastPassed;
     bool        IsTeammateFound;
+
+    SceneryClRefVec* Walls;
+    SceneryClRefVec* Sceneries;
+
+    ItemPtrVec* Items;
+    bool        ForceFullTrace;
+    bool        NotRakedTrace;
 
     TraceData() { memzero( this, sizeof( TraceData ) ); }
 };
